@@ -1,0 +1,15 @@
+# MySQL credentials and local configuration
+nichepilot-backend/src/main/resources/application.properties
+
+# React dependencies
+nichepilot-frontend/node_modules/
+
+# Build files
+nichepilot-frontend/dist/
+nichepilot-backend/target/
+
+# Eclipse files
+.metadata/
+.classpath
+.project
+.settings/
