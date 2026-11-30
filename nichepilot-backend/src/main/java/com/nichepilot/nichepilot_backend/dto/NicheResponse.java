@@ -14,7 +14,6 @@ public class NicheResponse {
 		return nicheName;
 	}
 	
-	
 
 	public String getDescription() {
 		return description;
