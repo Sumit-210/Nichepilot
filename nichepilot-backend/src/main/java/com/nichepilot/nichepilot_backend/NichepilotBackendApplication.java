@@ -9,5 +9,5 @@ public class NichepilotBackendApplication {
 	public static void main(String[] args) {
 		SpringApplication.run(NichepilotBackendApplication.class, args);
 	}
-
+   
 }

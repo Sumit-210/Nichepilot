@@ -35,9 +35,37 @@ function App() {
     ]
   };
 
-  function findNiches() {
+  async function findNiches() {
+  try {
+    const response = await fetch(
+      "http://localhost:8080/api/niches/search",
+      {
+        method: "POST",
+        headers: {
+          "Content-Type": "application/json"
+        },
+        body: JSON.stringify({
+          category: interest,
+          audience: audience,
+          language: language,
+          contentType: "Both"
+        })
+      }
+    );
+
+    if (!response.ok) {
+      throw new Error("API request failed");
+    }
+
+    const data = await response.text();
+
+    console.log(data);
     setResults(true);
+
+  } catch (error) {
+    console.error(error);
   }
+}
 
   return (
     <div className="app">
