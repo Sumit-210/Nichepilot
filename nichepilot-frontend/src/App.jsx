@@ -6,7 +6,7 @@ function App() {
   const [audience, setAudience] = useState("India");
   const [language, setLanguage] = useState("English");
   const [results, setResults] = useState(false);
-
+  const [recommendations, setRecommendations] = useState([]);
   const niches = {
     Gaming: [
       ["Gaming Tutorials", "Tutorials, tips and beginner guides"],
@@ -57,8 +57,8 @@ function App() {
       throw new Error("API request failed");
     }
 
-    const data = await response.text();
-
+    const data = await response.json();
+    setRecommendations(data);
     console.log(data);
     setResults(true);
 
@@ -166,13 +166,13 @@ function App() {
               </p>
 
               <div className="niche-grid">
-                {niches[interest].map((niche, index) => (
-                  <div className="niche-card" key={niche[0]}>
+                {recommendations.map((niche, index) => (
+                  <div className="niche-card" key={niche.nicheName}>
                     <span className="niche-number">
                       0{index + 1}
                     </span>
-                    <h3>{niche[0]}</h3>
-                    <p>{niche[1]}</p>
+                    <h3>{niche.nicheName}</h3>
+                    <p>{niche.description}</p>
                     <span className="explore-text">
                       Explore idea →
                     </span>

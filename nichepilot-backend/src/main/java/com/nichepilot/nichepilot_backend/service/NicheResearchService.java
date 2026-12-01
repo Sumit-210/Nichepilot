@@ -9,15 +9,25 @@ public class NicheResearchService {
 
 	    List<NicheResponse> niches = new ArrayList<>();
 
-	    niches.add(new NicheResponse(
-	        "Gaming Tutorials",
-	        "Tutorials, tips and beginner guides"
-	    ));
+	    switch (category) {
 
-	    niches.add(new NicheResponse(
-	        "Gaming News",
-	        "Updates, esports and gaming announcements"
-	    ));
+	    case "Gaming":
+	        niches.add(new NicheResponse(
+	            "Gaming Tutorials",
+	            "Tutorials and beginner guides"
+	        ));
+	        break;
+
+	    case "Technology":
+	        niches.add(new NicheResponse(
+	            "AI Tools",
+	            "AI tutorials and productivity tools"
+	        ));
+	        break;
+
+	    default:
+	        break;
+	}
 
 	    return niches;
 	}
