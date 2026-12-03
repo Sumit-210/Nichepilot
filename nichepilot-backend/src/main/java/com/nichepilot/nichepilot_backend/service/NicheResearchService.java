@@ -24,6 +24,26 @@ public class NicheResearchService {
 	            "AI tutorials and productivity tools"
 	        ));
 	        break;
+	    case "Education":
+	        niches.add(new NicheResponse(
+	            "Career Guidance",
+	            "Skills, jobs and career advice"
+	        ));
+	        break;
+
+	    case "Finance":
+	        niches.add(new NicheResponse(
+	            "Personal Finance",
+	            "Saving, budgeting and money basics"
+	        ));
+	        break;
+
+	    case "Entertainment":
+	        niches.add(new NicheResponse(
+	            "Animated Stories",
+	            "Original stories and animation"
+	        ));
+	        break;
 
 	    default:
 	        break;
